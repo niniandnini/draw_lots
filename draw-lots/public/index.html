@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单抓阄小程序</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-random"></i> 抓阄小程序</h1>
+            <p class="subtitle">输入参与者名单，随机抽取幸运者</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <h2><i class="fas fa-users"></i> 参与者名单</h2>
+                <div class="input-area">
+                    <textarea id="participants" placeholder="每行输入一个参与者，例如：
+张三
+李四
+王五
+赵六
+..."></textarea>
+                    <div class="input-hint">每行输入一个名字，至少需要2个参与者</div>
+                </div>
+                <div class="button-group">
+                    <button id="addDemo" class="btn secondary">
+                        <i class="fas fa-magic"></i> 添加示例名单
+                    </button>
+                    <button id="clearAll" class="btn danger">
+                        <i class="fas fa-trash"></i> 清空名单
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <div class="draw-config">
+                    <h2><i class="fas fa-cog"></i> 抽取设置</h2>
+                    <div class="config-row">
+                        <label for="drawCount">
+                            <i class="fas fa-ticket-alt"></i> 抽取数量：
+                        </label>
+                        <input type="number" id="drawCount" min="1" value="1">
+                        <span class="hint">人</span>
+                    </div>
+                    <div class="config-row">
+                        <label for="animationSpeed">
+                            <i class="fas fa-tachometer-alt"></i> 动画速度：
+                        </label>
+                        <select id="animationSpeed">
+                            <option value="fast">快速</option>
+                            <option value="normal" selected>正常</option>
+                            <option value="slow">慢速</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="draw-action">
+                    <button id="drawBtn" class="btn primary large">
+                        <i class="fas fa-dice"></i> 开始抓阄
+                    </button>
+                    <button id="resetBtn" class="btn secondary">
+                        <i class="fas fa-redo"></i> 重置
+                    </button>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h2><i class="fas fa-trophy"></i> 抽取结果</h2>
+                <div id="resultDisplay" class="result-display">
+                    <div class="initial-message">
+                        <i class="fas fa-hand-point-up"></i>
+                        <p>点击"开始抓阄"按钮查看结果</p>
+                    </div>
+                </div>
+                <div class="history-section">
+                    <h3><i class="fas fa-history"></i> 历史记录</h3>
+                    <div id="historyList" class="history-list">
+                        <div class="empty-history">暂无历史记录</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <h2><i class="fas fa-chart-bar"></i> 统计信息</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalParticipants">0</div>
+                            <div class="stat-label">总参与者</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalDraws">0</div>
+                            <div class="stat-label">总抽取次数</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="uniqueWinners">0</div>
+                            <div class="stat-label">不同中奖者</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© 2023 抓阄小程序 | 简单实用的随机抽取工具</p>
+            <p class="footer-hint">刷新页面会清空所有数据</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
